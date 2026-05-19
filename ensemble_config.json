@@ -1,0 +1,55 @@
+{
+  "experiment_name": "LV_ensemble",
+  "system": "lotka_volterra",
+  "system_short": "LV",
+
+  "data_generation": {
+    "timestep": 0.1,
+    "tspan_full": [0.0, 14.0],
+    "tspan_train": [0.0, 3.5],
+    "initial_conditions": [1.0, 1.0],
+    "true_params": [1.5, 1.0, 1.0, 3.0]
+  },
+
+  "training": {
+    "max_epochs": 50000,
+    "early_stopping": {
+      "enabled": true,
+      "patience": 10000,
+      "min_delta": 1e-6
+    },
+    "plot_save_interval": 1000
+  },
+
+  "constants": {
+    "basis_func": "rbf",
+    "normalizer": "tanh_fast",
+    "num_hidden_layers": 1,
+    "use_base_act": true
+  },
+  "strata": [
+    {
+      "name": "fine_grid",
+      "grid_size": 12,
+      "layer_width": 20,
+      "learning_rate": 5e-4,
+      "seeds": [0, 1, 2, 3]
+    },
+    {
+      "name": "large",
+      "grid_size": 12,
+      "layer_width": 25,
+      "learning_rate": 5e-4,
+      "seeds": [0, 1, 2, 3]
+    }
+  ],
+
+  "hardware": {
+    "use_gpu": false
+  },
+
+  "paths": {
+    "base_dir": "results_LV",
+    "ensemble_subdir": "checkpoints/ensemble"
+  }
+}
