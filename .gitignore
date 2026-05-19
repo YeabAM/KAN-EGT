@@ -1,0 +1,4 @@
+*.Rhistory
+*.mat
+*.bak
+*.csv
