@@ -1,0 +1,38 @@
+[paths]
+checkpoint_dir = "../results_gompertz/checkpoints/w5g8"
+model_name = "Gompertz_kanode_w5_g8_multi_ic_results"
+output_dir = "outputs/gompertz_w5g8_multi_ic/"
+
+[data]
+system = "gompertz"
+timestep = 0.1
+tspan_start = 0.0
+tspan_end = 350.0
+initial_conditions = [0.1, 0.1]
+system_params = [0.03, 0.02, 1.0, 1.0, 0.2, 1.0, 0.4, 0.1]
+
+[extraction]
+k_dx = 3
+k_dy = 3
+k_hidden = 10
+variance_threshold = 0.85
+skip_intermediate_sr = true
+use_grid_sampling = false
+use_multi_ic = true
+multi_ic_list = [[0.1, 0.1], [0.1, 0.5], [0.5, 0.1], [0.3, 0.6]]
+
+[symbolic_regression]
+populations = 96
+binary_operators = ["+", "*", "/", "-"]
+unary_operators = ["log"]
+verbosity = 0
+pareto_selection_idx = 3
+weight_power = 1.0
+
+[output]
+save_intermediate = true
+save_json = true
+
+[visualization]
+enabled = false
+save_plots = true

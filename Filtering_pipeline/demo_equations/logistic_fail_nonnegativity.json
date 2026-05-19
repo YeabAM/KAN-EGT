@@ -1,0 +1,15 @@
+{
+  "node_info": { "dx_contributors": [1, 2], "dy_contributors": [1, 2] },
+  "variables": ["x1", "x2"],
+  "extraction_config": { "sr_populations": 30, "k_dx": 3, "k_dy": 3 },
+  "equations": {
+    "dx_dt": "x1 * (0.020 * (1 - x1 - 0.2*x2) - 0.1) - 0.15",
+    "dy_dt": "x2 * (0.015 * (1 - 0.4*x1 - x2)) - 0.15"
+  },
+  "ground_truth": {
+    "dx_dt": "x1 * (0.020 * (1 - x1 - 0.2*x2) - 0.1)",
+    "dy_dt": "x2 * (0.015 * (1 - 0.4*x1 - x2))"
+  },
+  "system_id": "logistic_fail_nonnegativity",
+  "timestamp": "2026-03-01T10:03:00"
+}

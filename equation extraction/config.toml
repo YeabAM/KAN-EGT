@@ -1,0 +1,37 @@
+# Symbolic Extraction Configuration
+# ================================
+
+[paths]
+checkpoint_dir = "../results_LV/checkpoints/ensemble/LV_g12w25s3/pruned"
+model_name = "model_results_pruned"
+output_dir = "outputs/"
+
+[data]
+# Lotka-Volterra parameters
+system = "lotka_volterra"
+timestep = 0.1
+tspan_start = 0.0
+tspan_end = 14.0
+initial_conditions = [1.0, 1.0]
+# LV-specific: [α, β, γ, δ]
+system_params = [1.5, 1.0, 1.0, 3.0]
+
+[extraction]
+k_dx = 3                    # Top-k nodes for dx/dt
+k_dy = 3                    # Top-k nodes for dy/dt
+k_hidden = 10               # Hidden nodes for SR (optional cap)
+variance_threshold = 0.85
+
+[symbolic_regression]
+populations = 100
+binary_operators = ["+", "*", "/", "-"]
+verbosity = 0
+pareto_selection_idx = 3    # Which complexity level to select from Pareto frontier
+
+[output]
+save_intermediate = true    # Save node-level breakdown to TXT
+save_json = true            # Save final equations to JSON
+
+[visualization]
+enabled = false             # Toggle visualization on/off
+save_plots = true           # Save plots to files (vs just display)

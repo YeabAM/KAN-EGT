@@ -1,0 +1,33 @@
+{
+  "node_info": {
+    "dx_contributors": [
+      7,
+      1,
+      5
+    ],
+    "dy_contributors": [
+      3,
+      5,
+      7
+    ]
+  },
+  "variables": [
+    "x",
+    "y"
+  ],
+  "extraction_config": {
+    "sr_populations": 30,
+    "k_dy": 3,
+    "k_dx": 3
+  },
+  "equations": {
+    "dy_dt": "(-1.7382456809825326 - (x1 * -0.7405865044323615)) * x2",
+    "dx_dt": "(1.5588477291891263 - x2) * (x1 / 2.008101024126148)"
+  },
+  "ground_truth": {
+    "dx_dt": "1.5*x1 - 1.0*x1*x2",
+    "dy_dt": "1.0*x1*x2 - 3.0*x2"
+  },
+  "system_id": "g12w25s0",
+  "timestamp": "2026-02-17T15:50:42"
+}

@@ -1,0 +1,899 @@
+{
+  "run_meta": {
+    "input_folder": "/Users/yeabkalu/Local-Data/Yeabkalu/EDISS/louise_implementation/KAN-EGT/Filtering_pipeline/demo_equations",
+    "n_models": 12,
+    "filters_total": 5
+  },
+  "results": [
+    {
+      "system_id": "g12w25s3",
+      "timestamp": "2026-02-17T16:02:39",
+      "equations": {
+        "dy_dt": "(x2 * (x1 + -4.048624325809878)) / 1.5738593544754338",
+        "dx_dt": "(x1 / (x2 + 0.7354396910137808)) - x2"
+      },
+      "ground_truth": {
+        "dx_dt": "1.5*x1 - 1.0*x1*x2",
+        "dy_dt": "1.0*x1*x2 - 3.0*x2"
+      },
+      "filter_results": {
+        "interaction": {
+          "pass": true,
+          "status": "OK",
+          "details": {
+            "required_vars": [
+              "x1",
+              "x2"
+            ],
+            "per_equation": {
+              "dy_dt": {
+                "pass": true,
+                "vars_present": [
+                  "x1",
+                  "x2"
+                ]
+              },
+              "dx_dt": {
+                "pass": true,
+                "vars_present": [
+                  "x1",
+                  "x2"
+                ]
+              }
+            }
+          }
+        },
+        "carrying_capacity": {
+          "pass": false,
+          "status": "SIM_STOPPED_BLOWUP_OR_INVALID"
+        },
+        "nonnegativity": {
+          "pass": false,
+          "status": "SIM_STOPPED_BLOWUP_OR_INVALID"
+        },
+        "drug_presence_v1": {
+          "pass": false,
+          "status": "SIM_STOPPED_BLOWUP_OR_INVALID"
+        },
+        "drug_killing_factor_v2": {
+          "pass": null,
+          "killing_factor_detected": false,
+          "status": "OK",
+          "details": {
+            "frac_negative": 0.0,
+            "n_samples": 50,
+            "x1_range": [
+              0.01,
+              1.0
+            ]
+          }
+        }
+      },
+      "filters_passed": 1,
+      "filters_total": 5,
+      "source_file": "extracted_equations copy.json"
+    },
+    {
+      "system_id": "g12w25s0",
+      "timestamp": "2026-02-17T15:50:42",
+      "equations": {
+        "dy_dt": "(-1.7382456809825326 - (x1 * -0.7405865044323615)) * x2",
+        "dx_dt": "(1.5588477291891263 - x2) * (x1 / 2.008101024126148)"
+      },
+      "ground_truth": {
+        "dx_dt": "1.5*x1 - 1.0*x1*x2",
+        "dy_dt": "1.0*x1*x2 - 3.0*x2"
+      },
+      "filter_results": {
+        "interaction": {
+          "pass": true,
+          "status": "OK",
+          "details": {
+            "required_vars": [
+              "x1",
+              "x2"
+            ],
+            "per_equation": {
+              "dy_dt": {
+                "pass": true,
+                "vars_present": [
+                  "x1",
+                  "x2"
+                ]
+              },
+              "dx_dt": {
+                "pass": true,
+                "vars_present": [
+                  "x1",
+                  "x2"
+                ]
+              }
+            }
+          }
+        },
+        "carrying_capacity": {
+          "pass": false,
+          "status": "NO_CAPACITY_TREND",
+          "trend_checks": {
+            "good_steps": 1,
+            "total_steps": 9
+          }
+        },
+        "nonnegativity": {
+          "pass": true,
+          "status": "OK"
+        },
+        "drug_presence_v1": {
+          "pass": false,
+          "status": "NO_DRUG_PATTERN",
+          "trend_checks": {
+            "frac_sensitive_steps_down": 0.2507836990595611,
+            "resistant_never_declines": false,
+            "window_start_index": 480,
+            "window_points": 320
+          }
+        },
+        "drug_killing_factor_v2": {
+          "pass": null,
+          "killing_factor_detected": false,
+          "status": "OK",
+          "details": {
+            "frac_negative": 0.0,
+            "n_samples": 50,
+            "x1_range": [
+              0.01,
+              1.0
+            ]
+          }
+        }
+      },
+      "filters_passed": 2,
+      "filters_total": 5,
+      "source_file": "extracted_equations.json"
+    },
+    {
+      "system_id": "logistic_fail_all",
+      "timestamp": "2026-03-01T10:07:00",
+      "equations": {
+        "dx_dt": "0.5*x1 + 0.1",
+        "dy_dt": "0.4*x2 + 0.1"
+      },
+      "ground_truth": {
+        "dx_dt": "x1 * (0.020 * (1 - x1 - 0.2*x2) - 0.1)",
+        "dy_dt": "x2 * (0.015 * (1 - 0.4*x1 - x2))"
+      },
+      "filter_results": {
+        "interaction": {
+          "pass": false,
+          "status": "MISSING_VARS",
+          "details": {
+            "required_vars": [
+              "x1",
+              "x2"
+            ],
+            "per_equation": {
+              "dx_dt": {
+                "pass": false,
+                "vars_present": [
+                  "x1"
+                ]
+              },
+              "dy_dt": {
+                "pass": false,
+                "vars_present": [
+                  "x2"
+                ]
+              }
+            }
+          }
+        },
+        "carrying_capacity": {
+          "pass": false,
+          "status": "SIM_STOPPED_BLOWUP_OR_INVALID"
+        },
+        "nonnegativity": {
+          "pass": false,
+          "status": "SIM_STOPPED_BLOWUP_OR_INVALID"
+        },
+        "drug_presence_v1": {
+          "pass": false,
+          "status": "SIM_STOPPED_BLOWUP_OR_INVALID"
+        },
+        "drug_killing_factor_v2": {
+          "pass": null,
+          "killing_factor_detected": false,
+          "status": "OK",
+          "details": {
+            "frac_negative": 0.0,
+            "n_samples": 50,
+            "x1_range": [
+              0.01,
+              1.0
+            ]
+          }
+        }
+      },
+      "filters_passed": 0,
+      "filters_total": 5,
+      "source_file": "logistic_fail_all.json"
+    },
+    {
+      "system_id": "logistic_fail_cap_nonneg",
+      "timestamp": "2026-03-01T10:04:00",
+      "equations": {
+        "dx_dt": "x1 * (0.020 * (1 + 0.8*x1 - 0.2*x2) - 0.1)",
+        "dy_dt": "x2 * (0.015 * (1 + 0.6*x2 - 0.4*x1))"
+      },
+      "ground_truth": {
+        "dx_dt": "x1 * (0.020 * (1 - x1 - 0.2*x2) - 0.1)",
+        "dy_dt": "x2 * (0.015 * (1 - 0.4*x1 - x2))"
+      },
+      "filter_results": {
+        "interaction": {
+          "pass": true,
+          "status": "OK",
+          "details": {
+            "required_vars": [
+              "x1",
+              "x2"
+            ],
+            "per_equation": {
+              "dx_dt": {
+                "pass": true,
+                "vars_present": [
+                  "x1",
+                  "x2"
+                ]
+              },
+              "dy_dt": {
+                "pass": true,
+                "vars_present": [
+                  "x1",
+                  "x2"
+                ]
+              }
+            }
+          }
+        },
+        "carrying_capacity": {
+          "pass": false,
+          "status": "NO_CAPACITY_TREND",
+          "trend_checks": {
+            "good_steps": 4,
+            "total_steps": 9
+          }
+        },
+        "nonnegativity": {
+          "pass": true,
+          "status": "OK"
+        },
+        "drug_presence_v1": {
+          "pass": true,
+          "status": "OK",
+          "trend_checks": {
+            "frac_sensitive_steps_down": 1.0,
+            "resistant_never_declines": true,
+            "window_start_index": 480,
+            "window_points": 320
+          }
+        },
+        "drug_killing_factor_v2": {
+          "pass": null,
+          "killing_factor_detected": true,
+          "status": "OK",
+          "details": {
+            "frac_negative": 1.0,
+            "n_samples": 50,
+            "x1_range": [
+              0.01,
+              1.0
+            ]
+          }
+        }
+      },
+      "filters_passed": 3,
+      "filters_total": 5,
+      "source_file": "logistic_fail_cap_nonneg.json"
+    },
+    {
+      "system_id": "logistic_fail_cap_nonneg_drug",
+      "timestamp": "2026-03-01T10:06:00",
+      "equations": {
+        "dx_dt": "x1 * (0.020 * (1 - x1 + 0.3*x2) - 0.1)",
+        "dy_dt": "x2 * (0.015 * (1 - x2 + 0.5*x1))"
+      },
+      "ground_truth": {
+        "dx_dt": "x1 * (0.020 * (1 - x1 - 0.2*x2) - 0.1)",
+        "dy_dt": "x2 * (0.015 * (1 - 0.4*x1 - x2))"
+      },
+      "filter_results": {
+        "interaction": {
+          "pass": true,
+          "status": "OK",
+          "details": {
+            "required_vars": [
+              "x1",
+              "x2"
+            ],
+            "per_equation": {
+              "dx_dt": {
+                "pass": true,
+                "vars_present": [
+                  "x1",
+                  "x2"
+                ]
+              },
+              "dy_dt": {
+                "pass": true,
+                "vars_present": [
+                  "x1",
+                  "x2"
+                ]
+              }
+            }
+          }
+        },
+        "carrying_capacity": {
+          "pass": true,
+          "status": "OK",
+          "trend_checks": {
+            "good_steps": 6,
+            "total_steps": 9
+          }
+        },
+        "nonnegativity": {
+          "pass": true,
+          "status": "OK"
+        },
+        "drug_presence_v1": {
+          "pass": true,
+          "status": "OK",
+          "trend_checks": {
+            "frac_sensitive_steps_down": 1.0,
+            "resistant_never_declines": true,
+            "window_start_index": 480,
+            "window_points": 320
+          }
+        },
+        "drug_killing_factor_v2": {
+          "pass": null,
+          "killing_factor_detected": true,
+          "status": "OK",
+          "details": {
+            "frac_negative": 1.0,
+            "n_samples": 50,
+            "x1_range": [
+              0.01,
+              1.0
+            ]
+          }
+        }
+      },
+      "filters_passed": 4,
+      "filters_total": 5,
+      "source_file": "logistic_fail_cap_nonneg_drug.json"
+    },
+    {
+      "system_id": "logistic_fail_drug",
+      "timestamp": "2026-03-01T10:02:00",
+      "equations": {
+        "dx_dt": "x1 * (0.12 * (1 - x1 - 0.2*x2))",
+        "dy_dt": "x2 * (0.015 * (1 - 0.4*x1 - x2))"
+      },
+      "ground_truth": {
+        "dx_dt": "x1 * (0.020 * (1 - x1 - 0.2*x2) - 0.1)",
+        "dy_dt": "x2 * (0.015 * (1 - 0.4*x1 - x2))"
+      },
+      "filter_results": {
+        "interaction": {
+          "pass": true,
+          "status": "OK",
+          "details": {
+            "required_vars": [
+              "x1",
+              "x2"
+            ],
+            "per_equation": {
+              "dx_dt": {
+                "pass": true,
+                "vars_present": [
+                  "x1",
+                  "x2"
+                ]
+              },
+              "dy_dt": {
+                "pass": true,
+                "vars_present": [
+                  "x1",
+                  "x2"
+                ]
+              }
+            }
+          }
+        },
+        "carrying_capacity": {
+          "pass": true,
+          "status": "OK",
+          "trend_checks": {
+            "good_steps": 9,
+            "total_steps": 9
+          }
+        },
+        "nonnegativity": {
+          "pass": true,
+          "status": "OK"
+        },
+        "drug_presence_v1": {
+          "pass": false,
+          "status": "NO_DRUG_PATTERN",
+          "trend_checks": {
+            "frac_sensitive_steps_down": 0.0,
+            "resistant_never_declines": true,
+            "window_start_index": 480,
+            "window_points": 320
+          }
+        },
+        "drug_killing_factor_v2": {
+          "pass": null,
+          "killing_factor_detected": false,
+          "status": "OK",
+          "details": {
+            "frac_negative": 0.0,
+            "n_samples": 50,
+            "x1_range": [
+              0.01,
+              1.0
+            ]
+          }
+        }
+      },
+      "filters_passed": 3,
+      "filters_total": 5,
+      "source_file": "logistic_fail_drug.json"
+    },
+    {
+      "system_id": "logistic_fail_interaction",
+      "timestamp": "2026-03-01T10:01:00",
+      "equations": {
+        "dx_dt": "x1 * (0.020 * (1 - x1) - 0.1)",
+        "dy_dt": "x2 * (0.015 * (1 - x2))"
+      },
+      "ground_truth": {
+        "dx_dt": "x1 * (0.020 * (1 - x1 - 0.2*x2) - 0.1)",
+        "dy_dt": "x2 * (0.015 * (1 - 0.4*x1 - x2))"
+      },
+      "filter_results": {
+        "interaction": {
+          "pass": false,
+          "status": "MISSING_VARS",
+          "details": {
+            "required_vars": [
+              "x1",
+              "x2"
+            ],
+            "per_equation": {
+              "dx_dt": {
+                "pass": false,
+                "vars_present": [
+                  "x1"
+                ]
+              },
+              "dy_dt": {
+                "pass": false,
+                "vars_present": [
+                  "x2"
+                ]
+              }
+            }
+          }
+        },
+        "carrying_capacity": {
+          "pass": true,
+          "status": "OK",
+          "trend_checks": {
+            "good_steps": 6,
+            "total_steps": 9
+          }
+        },
+        "nonnegativity": {
+          "pass": true,
+          "status": "OK"
+        },
+        "drug_presence_v1": {
+          "pass": true,
+          "status": "OK",
+          "trend_checks": {
+            "frac_sensitive_steps_down": 1.0,
+            "resistant_never_declines": true,
+            "window_start_index": 480,
+            "window_points": 320
+          }
+        },
+        "drug_killing_factor_v2": {
+          "pass": null,
+          "killing_factor_detected": true,
+          "status": "OK",
+          "details": {
+            "frac_negative": 1.0,
+            "n_samples": 50,
+            "x1_range": [
+              0.01,
+              1.0
+            ]
+          }
+        }
+      },
+      "filters_passed": 3,
+      "filters_total": 5,
+      "source_file": "logistic_fail_interaction.json"
+    },
+    {
+      "system_id": "logistic_fail_interaction_drug",
+      "timestamp": "2026-03-01T10:05:00",
+      "equations": {
+        "dx_dt": "x1 * (0.12 * (1 - x1))",
+        "dy_dt": "x2 * (0.015 * (1 - x2))"
+      },
+      "ground_truth": {
+        "dx_dt": "x1 * (0.020 * (1 - x1 - 0.2*x2) - 0.1)",
+        "dy_dt": "x2 * (0.015 * (1 - 0.4*x1 - x2))"
+      },
+      "filter_results": {
+        "interaction": {
+          "pass": false,
+          "status": "MISSING_VARS",
+          "details": {
+            "required_vars": [
+              "x1",
+              "x2"
+            ],
+            "per_equation": {
+              "dx_dt": {
+                "pass": false,
+                "vars_present": [
+                  "x1"
+                ]
+              },
+              "dy_dt": {
+                "pass": false,
+                "vars_present": [
+                  "x2"
+                ]
+              }
+            }
+          }
+        },
+        "carrying_capacity": {
+          "pass": true,
+          "status": "OK",
+          "trend_checks": {
+            "good_steps": 9,
+            "total_steps": 9
+          }
+        },
+        "nonnegativity": {
+          "pass": true,
+          "status": "OK"
+        },
+        "drug_presence_v1": {
+          "pass": false,
+          "status": "NO_DRUG_PATTERN",
+          "trend_checks": {
+            "frac_sensitive_steps_down": 0.0,
+            "resistant_never_declines": true,
+            "window_start_index": 480,
+            "window_points": 320
+          }
+        },
+        "drug_killing_factor_v2": {
+          "pass": null,
+          "killing_factor_detected": false,
+          "status": "OK",
+          "details": {
+            "frac_negative": 0.0,
+            "n_samples": 50,
+            "x1_range": [
+              0.01,
+              1.0
+            ]
+          }
+        }
+      },
+      "filters_passed": 2,
+      "filters_total": 5,
+      "source_file": "logistic_fail_interaction_drug.json"
+    },
+    {
+      "system_id": "logistic_fail_nonnegativity",
+      "timestamp": "2026-03-01T10:03:00",
+      "equations": {
+        "dx_dt": "x1 * (0.020 * (1 - x1 - 0.2*x2) - 0.1) - 0.15",
+        "dy_dt": "x2 * (0.015 * (1 - 0.4*x1 - x2)) - 0.15"
+      },
+      "ground_truth": {
+        "dx_dt": "x1 * (0.020 * (1 - x1 - 0.2*x2) - 0.1)",
+        "dy_dt": "x2 * (0.015 * (1 - 0.4*x1 - x2))"
+      },
+      "filter_results": {
+        "interaction": {
+          "pass": true,
+          "status": "OK",
+          "details": {
+            "required_vars": [
+              "x1",
+              "x2"
+            ],
+            "per_equation": {
+              "dx_dt": {
+                "pass": true,
+                "vars_present": [
+                  "x1",
+                  "x2"
+                ]
+              },
+              "dy_dt": {
+                "pass": true,
+                "vars_present": [
+                  "x1",
+                  "x2"
+                ]
+              }
+            }
+          }
+        },
+        "carrying_capacity": {
+          "pass": false,
+          "status": "SIM_STOPPED_BLOWUP_OR_INVALID"
+        },
+        "nonnegativity": {
+          "pass": false,
+          "status": "SIM_STOPPED_BLOWUP_OR_INVALID"
+        },
+        "drug_presence_v1": {
+          "pass": false,
+          "status": "SIM_STOPPED_BLOWUP_OR_INVALID"
+        },
+        "drug_killing_factor_v2": {
+          "pass": null,
+          "killing_factor_detected": true,
+          "status": "OK",
+          "details": {
+            "frac_negative": 1.0,
+            "n_samples": 50,
+            "x1_range": [
+              0.01,
+              1.0
+            ]
+          }
+        }
+      },
+      "filters_passed": 1,
+      "filters_total": 5,
+      "source_file": "logistic_fail_nonnegativity.json"
+    },
+    {
+      "system_id": "logistic_pass_all",
+      "timestamp": "2026-03-01T10:00:00",
+      "equations": {
+        "dx_dt": "x1 * (0.020 * (1 - x1 - 0.2*x2) - 0.1)",
+        "dy_dt": "x2 * (0.015 * (1 - 0.4*x1 - x2))"
+      },
+      "ground_truth": {
+        "dx_dt": "x1 * (0.020 * (1 - x1 - 0.2*x2) - 0.1)",
+        "dy_dt": "x2 * (0.015 * (1 - 0.4*x1 - x2))"
+      },
+      "filter_results": {
+        "interaction": {
+          "pass": true,
+          "status": "OK",
+          "details": {
+            "required_vars": [
+              "x1",
+              "x2"
+            ],
+            "per_equation": {
+              "dx_dt": {
+                "pass": true,
+                "vars_present": [
+                  "x1",
+                  "x2"
+                ]
+              },
+              "dy_dt": {
+                "pass": true,
+                "vars_present": [
+                  "x1",
+                  "x2"
+                ]
+              }
+            }
+          }
+        },
+        "carrying_capacity": {
+          "pass": true,
+          "status": "OK",
+          "trend_checks": {
+            "good_steps": 6,
+            "total_steps": 9
+          }
+        },
+        "nonnegativity": {
+          "pass": true,
+          "status": "OK"
+        },
+        "drug_presence_v1": {
+          "pass": true,
+          "status": "OK",
+          "trend_checks": {
+            "frac_sensitive_steps_down": 1.0,
+            "resistant_never_declines": true,
+            "window_start_index": 480,
+            "window_points": 320
+          }
+        },
+        "drug_killing_factor_v2": {
+          "pass": null,
+          "killing_factor_detected": true,
+          "status": "OK",
+          "details": {
+            "frac_negative": 1.0,
+            "n_samples": 50,
+            "x1_range": [
+              0.01,
+              1.0
+            ]
+          }
+        }
+      },
+      "filters_passed": 4,
+      "filters_total": 5,
+      "source_file": "logistic_pass_all.json"
+    },
+    {
+      "system_id": "g12w20s0",
+      "timestamp": "2026-02-17T15:37:37",
+      "equations": {
+        "dy_dt": "((x1 * 0.8925320748921521) - 2.823297116070447) * x2",
+        "dx_dt": "x1 / (-1.0708345741526517 / (x2 - 1.5303739140032715))"
+      },
+      "ground_truth": {
+        "dx_dt": "1.5*x1 - 1.0*x1*x2",
+        "dy_dt": "1.0*x1*x2 - 3.0*x2"
+      },
+      "filter_results": {
+        "interaction": {
+          "pass": true,
+          "status": "OK",
+          "details": {
+            "required_vars": [
+              "x1",
+              "x2"
+            ],
+            "per_equation": {
+              "dy_dt": {
+                "pass": true,
+                "vars_present": [
+                  "x1",
+                  "x2"
+                ]
+              },
+              "dx_dt": {
+                "pass": true,
+                "vars_present": [
+                  "x1",
+                  "x2"
+                ]
+              }
+            }
+          }
+        },
+        "carrying_capacity": {
+          "pass": false,
+          "status": "NO_CAPACITY_TREND",
+          "trend_checks": {
+            "good_steps": 1,
+            "total_steps": 9
+          }
+        },
+        "nonnegativity": {
+          "pass": true,
+          "status": "OK"
+        },
+        "drug_presence_v1": {
+          "pass": false,
+          "status": "NO_DRUG_PATTERN",
+          "trend_checks": {
+            "frac_sensitive_steps_down": 0.2946708463949843,
+            "resistant_never_declines": false,
+            "window_start_index": 480,
+            "window_points": 320
+          }
+        },
+        "drug_killing_factor_v2": {
+          "pass": null,
+          "killing_factor_detected": false,
+          "status": "OK",
+          "details": {
+            "frac_negative": 0.0,
+            "n_samples": 50,
+            "x1_range": [
+              0.01,
+              1.0
+            ]
+          }
+        }
+      },
+      "filters_passed": 2,
+      "filters_total": 5,
+      "source_file": "lv.json"
+    },
+    {
+      "system_id": "g12w5s3",
+      "timestamp": "2026-02-17T16:02:39",
+      "equations": {
+        "dy_dt": "(x2 * (x1 + -4.048624325809878)) / 1.5738593544754338",
+        "dx_dt": "(x1 / (x2 + 0.7354396910137808)) - x2"
+      },
+      "ground_truth": {
+        "dx_dt": "1.5*x1 - 1.0*x1*x2",
+        "dy_dt": "1.0*x1*x2 - 3.0*x2"
+      },
+      "filter_results": {
+        "interaction": {
+          "pass": true,
+          "status": "OK",
+          "details": {
+            "required_vars": [
+              "x1",
+              "x2"
+            ],
+            "per_equation": {
+              "dy_dt": {
+                "pass": true,
+                "vars_present": [
+                  "x1",
+                  "x2"
+                ]
+              },
+              "dx_dt": {
+                "pass": true,
+                "vars_present": [
+                  "x1",
+                  "x2"
+                ]
+              }
+            }
+          }
+        },
+        "carrying_capacity": {
+          "pass": false,
+          "status": "SIM_STOPPED_BLOWUP_OR_INVALID"
+        },
+        "nonnegativity": {
+          "pass": false,
+          "status": "SIM_STOPPED_BLOWUP_OR_INVALID"
+        },
+        "drug_presence_v1": {
+          "pass": false,
+          "status": "SIM_STOPPED_BLOWUP_OR_INVALID"
+        },
+        "drug_killing_factor_v2": {
+          "pass": null,
+          "killing_factor_detected": false,
+          "status": "OK",
+          "details": {
+            "frac_negative": 0.0,
+            "n_samples": 50,
+            "x1_range": [
+              0.01,
+              1.0
+            ]
+          }
+        }
+      },
+      "filters_passed": 1,
+      "filters_total": 5,
+      "source_file": "lv2.json"
+    }
+  ]
+}
